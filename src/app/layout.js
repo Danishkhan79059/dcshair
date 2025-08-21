@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL("https://dcshairs.com"),
   title: {
     default: "DCS International Trading Company ",
     template:
@@ -35,7 +35,7 @@ export const metadata = {
       "DCS International Trading Company - Premium 100% Indian Human Hair Products",
     description:
       "Trusted for 45+ years, DCS International manufactures and exports premium human hair products worldwide. From weaves to extensions, closures to wigs — discover our superior quality with unmatched service.",
-    url: "http://localhost:3000",
+    url: "https://dcshairs.com",
     site_name: "DCS International Trading Company",
     images: [
       {

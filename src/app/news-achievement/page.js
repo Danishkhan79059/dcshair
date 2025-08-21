@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { FaGlobe, FaTrophy, FaUsers, FaNewspaper } from "react-icons/fa";
 
-
 export default function Achievements() {
   const awards = [
     {
@@ -155,7 +154,7 @@ export default function Achievements() {
         "By The FIEO’s Ministry of Commerce & Industry (GOVT. OF INDIA)",
     },
   ];
-   const news = [
+  const news = [
     {
       id: 1,
       title: "Global Expansion ",
@@ -175,7 +174,7 @@ export default function Achievements() {
       date: "2022",
     },
   ];
-   const stats = [
+  const stats = [
     { id: 1, icon: <FaGlobe />, label: "Countries Served", value: "50+" },
     { id: 2, icon: <FaTrophy />, label: "Awards Won", value: "20+" },
     { id: 3, icon: <FaUsers />, label: "Global Clients", value: "500+" },
@@ -229,7 +228,7 @@ export default function Achievements() {
         </div>
       </div>
 
-        <section className="py-16 bg-white">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-center text-3xl font-bold text-gray-800 mb-12">
             Latest News & Achievements
@@ -240,7 +239,6 @@ export default function Achievements() {
                 key={item.id}
                 className="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-md transition"
               >
-        
                 <h3 className="mt-2 text-lg font-bold text-gray-900">
                   {item.title}
                 </h3>
@@ -251,7 +249,7 @@ export default function Achievements() {
         </div>
       </section>
 
-            <section className="py-12 bg-white">
+      <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {stats.map((stat) => (
             <div
@@ -261,9 +259,7 @@ export default function Achievements() {
               <div className="text-indigo-600 text-3xl flex justify-center mb-3">
                 {stat.icon}
               </div>
-              <h3 className="text-2xl font-bold text-gray-900">
-                {stat.value}
-              </h3>
+              <h3 className="text-2xl font-bold text-gray-900">{stat.value}</h3>
               <p className="text-gray-600 text-sm mt-1">{stat.label}</p>
             </div>
           ))}
@@ -272,4 +268,3 @@ export default function Achievements() {
     </div>
   );
 }
-    
