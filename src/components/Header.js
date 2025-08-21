@@ -104,9 +104,9 @@ export default function Header() {
                 <h1 className="text-lg font-bold text-blue-900 leading-tight">
                   DCS INTERNATIONAL
                 </h1>
-                {/* <div className="bg-yellow-400 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
+                <div className="bg-yellow-400 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
                   ★★ Two Star Export House
-                </div> */}
+                </div>
               </div>
             </div>
             <button
