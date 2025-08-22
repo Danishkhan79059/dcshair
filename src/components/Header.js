@@ -65,13 +65,13 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 animate-slideInFromTop ${
+      className={`sticky top-0 z-50 ${
         scrolled
           ? "bg-white/95 header-backdrop header-shadow"
           : "bg-white shadow-lg"
       }`}
     >
-      {/* Top Contact Bar */}
+      {/* Top Contact Bar     transition-all duration-300 animate-slideInFromTop*/}
       <div className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white py-2 px-4 md:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-2 md:mb-0">
@@ -92,7 +92,7 @@ export default function Header() {
       </div>
 
       {/* Main Header */}
-      <div className="bg-white px-4 md:px-8 py-4">
+      <div className="bg-gray-100 px-4 md:px-8 py-4">
         <div className="max-w-7xl mx-auto">
           {/* Mobile Header */}
           <div className="md:hidden flex items-center justify-between">
@@ -137,7 +137,7 @@ export default function Header() {
                 <h1 className="text-3xl font-bold text-blue-900 tracking-wide leading-tight">
                   DCS INTERNATIONAL TRADING COMPANY
                 </h1>
-                <div className="bg-gradient-to-r from-white/40 via-blue-200/50 to-white/40 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
+                <div className="bg-gradient-to-r from-white/40 via-blue-300/50 to-white/40 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
                   ★★ Two Star Export House
                 </div>
 

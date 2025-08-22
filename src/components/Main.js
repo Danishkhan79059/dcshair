@@ -87,7 +87,7 @@ export default function HeroSection() {
 
   return (
     <>
-      <section className="relative w-full min-h-1/4 overflow-hidden">
+      <section className="relative w-full min-h-1/4 overflow-hidden ">
         {/* Image */}
         <div className="w-full h-full">
           <img
@@ -142,7 +142,7 @@ export default function HeroSection() {
                     alt="Award"
                     width={250}
                     height={300}
-                    className=" object-contain mb-4 transform transition-transform duration-300 group-hover:scale-110"
+                    className="object-contain mb-4 transform transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
 
@@ -261,14 +261,12 @@ export default function HeroSection() {
         <div className="relative flex justify-center">
           {/* World Map Image */}
           <Image
-            src="/image/mapp.png" // place your uploaded map image in /public folder
+            src="/image/mapp.png"
             alt="Export Map"
             width={1200}
             height={600}
             className="w-full h-auto rounded-xl"
           />
-
-          {/* Labels */}
         </div>
       </section>
     </>
