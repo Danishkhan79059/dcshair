@@ -12,6 +12,8 @@ import {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeLink, setActiveLink] = useState("/");
+
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
 
@@ -74,16 +76,16 @@ export default function Header() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-2 md:mb-0">
             <div className="flex items-center gap-2">
-              <FaPhone className="text-yellow-400" />
+              <FaPhone className="text-blue-100" />
               <span>+91 11-41558352</span>
             </div>
             <div className="flex items-center gap-2">
-              <FaEnvelope className="text-yellow-400" />
+              <FaEnvelope className="text-blue-100" />
               <span>dcs@dcshairs.com</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <FaMapMarkerAlt className="text-yellow-400" />
+            <FaMapMarkerAlt className="text-blue-100" />
             <span>New Delhi, Karampura, India</span>
           </div>
         </div>
@@ -95,16 +97,18 @@ export default function Header() {
           {/* Mobile Header */}
           <div className="md:hidden flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img
-                src="/image/dcslogo.png"
-                alt="DCS International"
-                className="w-16 h-16 object-contain rounded-lg "
-              />
+              <a href="/">
+                <img
+                  src="/image/dcslogo.png"
+                  alt="DCS International"
+                  className="w-16 h-16 object-contain rounded-lg "
+                />
+              </a>
               <div>
                 <h1 className="text-lg font-bold text-blue-900 leading-tight">
                   DCS INTERNATIONAL
                 </h1>
-                <div className="bg-yellow-400 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
+                <div className="bg-gradient-to-r from-white/40 via-blue-200/100 to-white/40 text-blue-900 text-xs px-2 py-1 rounded font-semibold ">
                   ★★ Two Star Export House
                 </div>
               </div>
@@ -122,18 +126,21 @@ export default function Header() {
           {/* Desktop Header */}
           <div className="hidden md:flex items-center justify-between">
             <div className="flex items-center gap-6">
-              <img
-                src="/image/dcslogo.png"
-                alt="DCS International"
-                className="w-40 h-20 object-contain rounded-lg  "
-              />
+              <a href="/">
+                <img
+                  src="/image/dcslogo.png"
+                  alt="DCS International"
+                  className="w-40 h-20 object-contain rounded-lg cursor-pointer"
+                />
+              </a>
               <div className="flex flex-col">
                 <h1 className="text-3xl font-bold text-blue-900 tracking-wide leading-tight">
                   DCS INTERNATIONAL TRADING COMPANY
                 </h1>
-                <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 text-sm px-4 py-2 mt-2 inline-block rounded-full shadow-md font-bold">
+                <div className="bg-gradient-to-r from-white/40 via-blue-200/50 to-white/40 text-blue-900 text-xs px-2 py-1 rounded font-semibold">
                   ★★ Two Star Export House
                 </div>
+
                 <p className="text-sm mt-1 text-gray-600 italic">
                   Recognized By The Govt. of India
                 </p>
@@ -142,10 +149,11 @@ export default function Header() {
 
             <div className="text-right max-w-md">
               <p className="text-lg font-semibold text-blue-900 leading-relaxed">
-                "Top Export Award Winner For Consecutive 19 Years"
-              </p>
-              <p className="text-sm text-gray-600 mt-1">
-                Ministry of Commerce & Industry (Govt. of India)
+                "Top Export Award Winner For Consecutive
+                <span className="inline-block pl-[4.5rem]">
+                  19 Years By The Ministry of Commerce & Industry (Govt. of
+                  india)"
+                </span>
               </p>
             </div>
           </div>
@@ -160,10 +168,21 @@ export default function Header() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className="relative px-4 py-4 text-sm font-semibold text-blue-900 hover:text-blue-700 transition-all duration-200 group block"
+                  onClick={() => setActiveLink(link.href)}
+                  className={`relative px-4 py-4 text-sm font-semibold text-blue-900 hover:text-blue-700 transition-all duration-200 group block ${
+                    activeLink === link.href
+                      ? "text-blue-700"
+                      : "text-blue-900 hover:text-blue-700"
+                  }`}
                 >
                   {link.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-700 transition-all duration-300 group-hover:w-full"></span>
+                  <span
+                    className={`absolute bottom-0 left-0 w-0 h-0.5 bg-blue-700 transition-all duration-300 group-hover:w-full ${
+                      activeLink === link.href
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
+                    }`}
+                  ></span>
                 </Link>
               </li>
             ))}

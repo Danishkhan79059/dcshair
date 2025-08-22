@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { RiArrowLeftWideFill } from "react-icons/ri";
 import { RiArrowRightWideFill } from "react-icons/ri";
@@ -67,13 +67,23 @@ export default function HeroSection() {
     },
   ];
 
+  // Next Slide
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  // Prev Slide
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
+  // Auto slide
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 2000); // 2 sec per slide
+    return () => clearInterval(interval);
+  }, [images.length]);
 
   return (
     <>
@@ -90,7 +100,7 @@ export default function HeroSection() {
         {/* Left Arrow */}
         <button
           onClick={prevSlide}
-          className="absolute top-1/2 left-4 -translate-y-1/2  text-gray-50 p-3 "
+          className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-50 p-3"
         >
           <RiArrowLeftWideFill size={24} />
         </button>
@@ -98,7 +108,7 @@ export default function HeroSection() {
         {/* Right Arrow */}
         <button
           onClick={nextSlide}
-          className="absolute top-1/2 right-4 -translate-y-1/2  text-gray-50 p-3 "
+          className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-50 p-3"
         >
           <RiArrowRightWideFill size={24} />
         </button>
@@ -132,7 +142,7 @@ export default function HeroSection() {
                     alt="Award"
                     width={250}
                     height={300}
-                    className="object-contain mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-1"
+                    className=" object-contain mb-4 transform transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
 
@@ -206,24 +216,6 @@ export default function HeroSection() {
         </div>
       </section>
 
-      {/* <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-        
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
-            Why Choose Us
-          </h2>
-
-          <div className="flex flex-col lg:flex-row items-center gap-6">
-         
-            <div className="bg-[#5a86be] flex items-center justify-center rounded-lg h-[350px] lg:h-[450px] min-w-[200px] px-6">
-              <span className="text-white font-bold  md:text-3xl lg:-rotate-90 whitespace-nowrap">
-                56 Years Experience
-              </span>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
       <section className="bg-white py-14 px-6 md:px-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center text-[#1a2a5a] mb-14">
           Our Quality Services
@@ -240,7 +232,7 @@ export default function HeroSection() {
                 <img
                   src={service.img}
                   alt={service.title}
-                  className="w-full h-full object-contain transform group-hover:scale-110 group-hover:rotate-2 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-500 ease-out"
                 />
 
                 {/* subtle overlay animation */}
